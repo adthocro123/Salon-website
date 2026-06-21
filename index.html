@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mary Vega at Bel Fiore | Hair Salon & Makeup Artistry — Petoskey, MI</title>
+<meta name="description" content="Mary Vega at Bel Fiore — premier hair salon, makeup artistry, and cosmetics in Petoskey, Michigan. Rated 5.0 stars. Book your appointment today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#bfa15a;
+    --gold-light:#d8c590;
+    --cream:#faf7f1;
+    --ivory:#fffdf9;
+    --charcoal:#2c2a27;
+    --soft-grey:#6e6a63;
+    --line:#e7e0d3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--charcoal);
+    background:var(--ivory);
+    line-height:1.7;
+    font-weight:300;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.5px;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1140px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.32em;
+    font-size:.72rem;
+    color:var(--gold);
+    font-weight:400;
+  }
+
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.nav.scrolled{
+    background:rgba(255,253,249,.96);
+    backdrop-filter:blur(6px);
+    padding:14px 40px;
+    box-shadow:0 1px 20px rgba(0,0,0,.05);
+  }
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:1px;color:#fff;transition:color .4s;}
+  header.nav.scrolled .logo{color:var(--charcoal);}
+  .logo span{color:var(--gold-light);}
+  header.nav.scrolled .logo span{color:var(--gold);}
+  nav ul{display:flex;gap:34px;list-style:none;}
+  nav a{
+    font-size:.82rem;text-transform:uppercase;letter-spacing:.18em;
+    color:#fff;transition:color .3s;position:relative;
+  }
+  header.nav.scrolled nav a{color:var(--charcoal);}
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--gold);transition:width .3s;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .nav-toggle span{width:26px;height:2px;background:#fff;transition:.3s;}
+  header.nav.scrolled .nav-toggle span{background:var(--charcoal);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:#fff;position:relative;
+    background:linear-gradient(rgba(30,27,22,.55),rgba(30,27,22,.55)),
+      url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+  }
+  .hero-inner{max-width:760px;padding:0 24px;animation:fade 1.4s ease both;}
+  .hero .eyebrow{color:var(--gold-light);margin-bottom:22px;}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.05;font-weight:500;}
+  .hero p{font-size:1.1rem;margin:26px auto 38px;max-width:520px;font-weight:300;opacity:.92;}
+  .stars{color:var(--gold-light);letter-spacing:4px;font-size:1.1rem;margin-bottom:8px;}
+  .rating-line{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:34px;}
+  .btn{
+    display:inline-block;padding:15px 42px;
+    border:1px solid var(--gold-light);color:#fff;
+    text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;
+    transition:.35s;background:transparent;cursor:pointer;
+  }
+  .btn:hover{background:var(--gold);border-color:var(--gold);color:#fff;}
+  .btn-dark{border-color:var(--gold);color:var(--charcoal);}
+  .btn-dark:hover{background:var(--gold);color:#fff;}
+  @keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+  /* SECTIONS */
+  section{padding:110px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .section-head .eyebrow{display:block;margin-bottom:16px;}
+  .section-head h2{font-size:clamp(2rem,4.5vw,3rem);}
+  .section-head .divider{width:54px;height:1px;background:var(--gold);margin:22px auto 0;}
+
+  /* ABOUT */
+  .about{background:var(--cream);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .about-img{position:relative;}
+  .about-img img{width:100%;height:560px;object-fit:cover;display:block;}
+  .about-img::after{content:'';position:absolute;inset:18px;border:1px solid var(--gold);pointer-events:none;mix-blend-mode:multiply;}
+  .about-text h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px;}
+  .about-text .signature{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;color:var(--gold);margin-bottom:24px;}
+  .about-text p{color:var(--soft-grey);margin-bottom:18px;}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .svc-col h3{
+    font-size:1.7rem;padding-bottom:16px;margin-bottom:24px;
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;
+  }
+  .svc-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:20px;}
+  .svc-item .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);}
+  .svc-item .name{font-weight:400;}
+  .svc-item .desc{display:block;font-size:.82rem;color:var(--soft-grey);}
+  .svc-item .price{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold);white-space:nowrap;}
+  .svc-note{text-align:center;margin-top:50px;font-size:.88rem;color:var(--soft-grey);font-style:italic;}
+
+  /* GALLERY */
+  .gallery{background:var(--cream);}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .gallery-grid a{display:block;overflow:hidden;position:relative;}
+  .gallery-grid img{width:100%;height:300px;object-fit:cover;display:block;transition:transform .7s ease;}
+  .gallery-grid a:hover img{transform:scale(1.07);}
+  .gallery-grid a::after{
+    content:'';position:absolute;inset:0;background:rgba(191,161,90,0);transition:.4s;
+  }
+  .gallery-grid a:hover::after{background:rgba(44,42,39,.18);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);}
+  .contact-info{padding:60px 56px;}
+  .contact-info h3{font-size:1.9rem;margin-bottom:8px;}
+  .contact-info .lead{color:var(--soft-grey);margin-bottom:34px;}
+  .info-row{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+  .info-row .ic{color:var(--gold);font-size:1.1rem;margin-top:2px;width:22px;text-align:center;}
+  .info-row .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:2px;}
+  .info-row a:hover{color:var(--gold);}
+  .hours-list{list-style:none;}
+  .hours-list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem;}
+  .hours-list li:last-child{border-bottom:none;}
+  .hours-list .day{color:var(--soft-grey);}
+  .contact-map{min-height:480px;}
+  .contact-map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.3) contrast(1.05);}
+  .contact-cta{text-align:center;margin-top:46px;}
+
+  /* FOOTER */
+  footer{background:var(--charcoal);color:#cfc9bd;text-align:center;padding:60px 24px 40px;}
+  footer .logo{color:#fff;font-size:1.8rem;display:inline-block;margin-bottom:14px;}
+  footer .logo span{color:var(--gold);}
+  footer p{font-size:.85rem;opacity:.75;margin-bottom:6px;}
+  footer .foot-stars{color:var(--gold);letter-spacing:3px;margin-bottom:18px;}
+  footer .copy{margin-top:26px;font-size:.75rem;letter-spacing:.1em;opacity:.5;}
+
+  /* RESPONSIVE */
+  @media(max-width:880px){
+    .about-grid,.services-grid,.contact-grid{grid-template-columns:1fr;}
+    .about-img img{height:420px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-info{padding:46px 32px;}
+    nav ul{
+      position:fixed;top:0;right:-100%;height:100vh;width:75%;max-width:320px;
+      background:var(--ivory);flex-direction:column;justify-content:center;
+      gap:30px;padding:40px;transition:right .4s ease;box-shadow:-10px 0 40px rgba(0,0,0,.1);
+    }
+    nav ul.open{right:0;}
+    nav a{color:var(--charcoal)!important;font-size:1rem;}
+    .nav-toggle{display:flex;z-index:101;}
+  }
+  @media(max-width:520px){
+    header.nav{padding:18px 22px;}
+    .gallery-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#home" class="logo">Bel <span>Fiore</span></a>
+  <nav>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" id="toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="eyebrow">Petoskey, Michigan</span>
+    <h1>Mary Vega<br>at Bel Fiore</h1>
+    <p>Where artistry meets elegance — bespoke hair, makeup, and beauty crafted just for you.</p>
+    <div class="stars">★★★★★</div>
+    <div class="rating-line">5.0 / 5.0 · 17 Reviews</div>
+    <a href="#contact" class="btn">Book Your Visit</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80" alt="Mary Vega, hair and makeup artist">
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">Meet the Artist</span>
+      <h2>Mary Vega</h2>
+      <p class="signature">Beauty, defined with intention.</p>
+      <p>For years, Mary Vega has been a trusted name in Petoskey beauty — a stylist and makeup artist known for the kind of attention that turns a salon visit into something memorable. Every appointment begins with a conversation, because the best looks start with truly understanding you.</p>
+      <p>From precision cuts and luminous color to flawless bridal makeup and a thoughtfully curated cosmetics collection, Bel Fiore is a place where craft and care come together. The result speaks for itself: a perfect 5.0-star rating from clients who keep coming back.</p>
+      <a href="#services" class="btn btn-dark">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Services &amp; Pricing</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="services-grid">
+      <div class="svc-col">
+        <h3>Hair</h3>
+        <div class="svc-item">
+          <span class="name">Women's Cut &amp; Style<span class="desc">Consultation, shampoo, precision cut &amp; finish</span></span>
+          <span class="dots"></span><span class="price">$55+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Men's Cut<span class="desc">Tailored cut and styling</span></span>
+          <span class="dots"></span><span class="price">$30+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Single-Process Color<span class="desc">All-over color refresh</span></span>
+          <span class="dots"></span><span class="price">$75+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Partial / Full Highlights<span class="desc">Dimensional foiling &amp; toner</span></span>
+          <span class="dots"></span><span class="price">$95+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Balayage<span class="desc">Hand-painted, sun-kissed color</span></span>
+          <span class="dots"></span><span class="price">$150+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Blowout &amp; Style<span class="desc">Smooth, voluminous finish</span></span>
+          <span class="dots"></span><span class="price">$40+</span>
+        </div>
+      </div>
+      <div class="svc-col">
+        <h3>Makeup &amp; Beauty</h3>
+        <div class="svc-item">
+          <span class="name">Special Event Makeup<span class="desc">Polished, photo-ready application</span></span>
+          <span class="dots"></span><span class="price">$65+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Bridal Makeup<span class="desc">Trial &amp; wedding-day artistry</span></span>
+          <span class="dots"></span><span class="price">$120+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Lashes &amp; Brows<span class="desc">Lash application, brow shaping &amp; tint</span></span>
+          <span class="dots"></span><span class="price">$25+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Makeup Lesson<span class="desc">Personalized one-on-one tutorial</span></span>
+          <span class="dots"></span><span class="price">$80+</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Cosmetics &amp; Skincare<span class="desc">Curated boutique products in-store</span></span>
+          <span class="dots"></span><span class="price">Shop</span>
+        </div>
+        <div class="svc-item">
+          <span class="name">Bridal Party Packages<span class="desc">Hair &amp; makeup for your whole party</span></span>
+          <span class="dots"></span><span class="price">Inquire</span>
+        </div>
+      </div>
+    </div>
+    <p class="svc-note">Prices are starting points and may vary with length, density, and service detail. A complimentary consultation confirms your exact quote.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Work</span>
+      <h2>Gallery</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <a href="#"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80" alt="Salon styling"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Hair color work"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=600&q=80" alt="Makeup artistry"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Bridal beauty"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80" alt="Hair styling detail"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?auto=format&fit=crop&w=600&q=80" alt="Finished look"></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Book Your Appointment</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Bel Fiore</h3>
+        <p class="lead">We'd love to welcome you. Reach out to schedule your visit.</p>
+
+        <div class="info-row">
+          <span class="ic">✦</span>
+          <span><span class="label">Location</span>924 Emmet St.<br>Petoskey, MI 49770</span>
+        </div>
+        <div class="info-row">
+          <span class="ic">✆</span>
+          <span><span class="label">Call to Book</span><a href="tel:+19893887269">(989) 388-7269</a></span>
+        </div>
+
+        <div class="info-row" style="flex-direction:column;gap:10px;">
+          <span class="label">Hours</span>
+          <ul class="hours-list" style="width:100%;">
+            <li><span class="day">Monday</span><span>By Appointment</span></li>
+            <li><span class="day">Tuesday</span><span>9:00 AM – 6:00 PM</span></li>
+            <li><span class="day">Wednesday</span><span>9:00 AM – 6:00 PM</span></li>
+            <li><span class="day">Thursday</span><span>9:00 AM – 7:00 PM</span></li>
+            <li><span class="day">Friday</span><span>9:00 AM – 6:00 PM</span></li>
+            <li><span class="day">Saturday</span><span>9:00 AM – 3:00 PM</span></li>
+            <li><span class="day">Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+
+        <div class="contact-cta">
+          <a href="tel:+19893887269" class="btn btn-dark">Call (989) 388-7269</a>
+        </div>
+      </div>
+      <div class="contact-map">
+        <iframe
+          title="Map to Bel Fiore"
+          loading="lazy"
+          src="https://www.google.com/maps?q=924+Emmet+St,+Petoskey,+MI+49770&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="logo">Bel <span>Fiore</span></a>
+  <div class="foot-stars">★★★★★</div>
+  <p>Mary Vega at Bel Fiore · Hair Salon · Makeup Artist · Cosmetics</p>
+  <p>924 Emmet St., Petoskey, MI 49770 · (989) 388-7269</p>
+  <p class="copy">© 2026 Bel Fiore. All rights reserved.</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const toggle = document.getElementById('toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+</script>
+</body>
+</html>
